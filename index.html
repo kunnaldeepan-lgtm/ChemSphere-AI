@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#212121"><title>ChemSphere AI</title>
+<script defer src="https://3Dmol.org/build/3Dmol-min.js"></script>
+<style>
+:root{color-scheme:dark;--bg:#212121;--sidebar:#171717;--panel:#2f2f2f;--panel2:#262626;--line:#3c3c3c;--text:#ececec;--muted:#a5a5a5;--accent:#b7c8ff;--accentText:#1b2440;--user:#303030;--green:#9ed9bb;--danger:#ffaaa5;--shadow:0 12px 36px #0003}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}body{min-height:100vh}button,input,textarea{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.app{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:100vh}.sidebar{height:100vh;position:sticky;top:0;background:var(--sidebar);border-right:1px solid #ffffff0d;padding:14px 12px;display:flex;flex-direction:column;gap:18px;z-index:10}.side-top{display:flex;align-items:center;justify-content:space-between;padding:4px 5px}.brand{font-size:17px;font-weight:750;letter-spacing:-.5px}.brand-mark{display:inline-grid;place-items:center;width:27px;height:27px;border-radius:9px;background:linear-gradient(145deg,#d8e2ff,#8fa9f6);color:#1d2743;margin-right:8px;font-size:16px}.icon-btn{width:36px;height:36px;border:1px solid transparent;border-radius:10px;background:transparent;color:var(--text);font-size:18px;display:grid;place-items:center}.icon-btn:hover,.side-link:hover{background:#ffffff0d}.new-chat{display:flex;align-items:center;gap:10px;padding:11px 12px;border:1px solid #ffffff20;border-radius:12px;background:transparent;color:var(--text);text-align:left}.side-label{font-size:11px;text-transform:uppercase;letter-spacing:1.1px;color:#858585;padding:0 10px}.side-link{border:0;background:transparent;color:#d0d0d0;padding:10px 11px;text-align:left;border-radius:10px;display:flex;gap:10px;align-items:center;width:100%;font-size:13px}.side-link.active{background:#ffffff12;color:#fff}.side-spacer{flex:1}.creator{border-top:1px solid #ffffff14;padding:14px 8px 6px;display:flex;gap:10px;align-items:center}.avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#d9e1ff;color:#27304b;font-weight:800}.creator strong{display:block;font-size:12px}.creator small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.main{min-width:0;display:flex;flex-direction:column;min-height:100vh}.topbar{height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 26px;border-bottom:1px solid #ffffff0a;background:#212121e8;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}.model-name{font-size:15px;font-weight:650}.model-name span{color:var(--muted);font-weight:400}.top-actions{display:flex;align-items:center;gap:8px}.tiny-pill{font-size:11px;color:#bdbdbd;border:1px solid #ffffff1c;padding:6px 9px;border-radius:20px}.content{width:min(900px,100%);margin:0 auto;padding:32px 26px 160px;flex:1}.welcome{min-height:56vh;display:flex;align-items:center;justify-content:center;text-align:center}.welcome-inner{max-width:620px}.welcome-orb{height:64px;width:64px;border-radius:22px;margin:0 auto 22px;display:grid;place-items:center;background:linear-gradient(145deg,#dce5ff,#879ee9);color:#1b2440;font-size:30px;box-shadow:0 12px 35px #9bb2ff25}.welcome h1{font-size:clamp(26px,4vw,36px);font-weight:600;letter-spacing:-1px;margin:0 0 12px}.welcome p{color:var(--muted);line-height:1.65;margin:0}.suggestions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:28px auto 0;max-width:620px}.suggestion{background:#262626;border:1px solid #ffffff14;color:#d9d9d9;padding:13px 14px;border-radius:14px;text-align:left;font-size:13px;transition:.18s}.suggestion:hover{background:#333;border-color:#ffffff30;transform:translateY(-1px)}
+.messages{display:flex;flex-direction:column;gap:26px}.message{display:flex;gap:13px;align-items:flex-start;animation:rise .22s ease-out}.message.user{justify-content:flex-end}.message .bubble{max-width:min(760px,88%);line-height:1.7;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}.user .bubble{background:var(--user);padding:11px 16px;border-radius:20px 20px 6px 20px}.assistant-mark{width:30px;height:30px;flex:0 0 30px;border-radius:10px;background:linear-gradient(145deg,#dce5ff,#879ee9);color:#1b2440;display:grid;place-items:center;font-size:16px;margin-top:2px}.answer{flex:1;min-width:0}.answer-title{font-weight:650;font-size:18px;margin:0 0 8px}.answer-summary{color:#c4c4c4;line-height:1.7;margin:0 0 16px}.lesson-card{background:#292929;border:1px solid #ffffff13;border-radius:18px;padding:17px;margin-top:10px;box-shadow:var(--shadow)}.lesson-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,.82fr);gap:14px}.visual{background:#20252b;border:1px solid #ffffff14;border-radius:14px;min-height:290px;padding:10px;display:flex;align-items:center;justify-content:center;overflow:hidden}.visual svg{width:100%;height:auto;max-height:390px}.part{fill:#29445c;stroke:#8db7d8;stroke-width:2;transition:.3s}.part.active{fill:#f5bd61;stroke:#fff0c8;stroke-width:4;filter:drop-shadow(0 0 9px #ffc35d)}.air{fill:none;stroke:#78c8db;stroke-width:5;stroke-linecap:round;stroke-dasharray:8 9;opacity:.85}.info{background:#222;border:1px solid #ffffff12;border-radius:14px;padding:16px;display:flex;flex-direction:column;min-height:290px}.stepcount{font-size:11px;color:#c4d0ff;font-weight:750;letter-spacing:1px}.progress{height:4px;background:#424242;border-radius:9px;overflow:hidden;margin:11px 0}.progress span{height:100%;display:block;background:#bdcaff}.info h3{font-size:19px;margin:10px 0}.info p{color:#d0d0d0;line-height:1.75;font-size:14px;flex:1}.stepnav{display:flex;gap:8px;margin-top:12px}.soft-btn{background:#393939;border:1px solid #ffffff18;color:#eee;padding:9px 12px;border-radius:10px;font-size:12px}.soft-btn:hover{background:#454545}.stepnav button{flex:1}.answer-tools{display:flex;gap:7px;margin-top:12px}.tool-btn{background:transparent;border:1px solid transparent;color:#aaa;border-radius:9px;padding:7px 9px;font-size:12px}.tool-btn:hover{background:#ffffff0c;color:#eee}.loading{color:#aaa;display:flex;align-items:center;gap:12px;padding:20px 0}.dots{display:flex;gap:4px}.dots i{width:6px;height:6px;border-radius:50%;background:#bbb;animation:bop 1s infinite alternate}.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}
+.composer-wrap{position:fixed;bottom:0;left:260px;right:0;padding:20px 24px 14px;background:linear-gradient(180deg,#21212100,#212121 25%);z-index:6}.composer{width:min(820px,100%);margin:0 auto;background:#303030;border:1px solid #ffffff22;border-radius:26px;padding:9px 10px 9px 16px;box-shadow:0 8px 32px #0004;display:flex;align-items:flex-end;gap:8px}.composer:focus-within{border-color:#ffffff38}.composer textarea{flex:1;min-width:0;max-height:180px;min-height:42px;resize:none;border:0;outline:0;background:transparent;color:var(--text);padding:10px 0;line-height:1.5;font-size:14px}.composer textarea::placeholder{color:#aaa}.composer-icon{width:38px;height:38px;flex:0 0 38px;border-radius:50%;border:0;background:transparent;color:#d7d7d7;font-size:18px;display:grid;place-items:center}.composer-icon:hover{background:#ffffff12}.send-btn{background:#e5e9f6;color:#242b40;font-weight:800}.send-btn:disabled{opacity:.4;cursor:not-allowed}.recording{background:#572d2d!important;color:#ffb8b3!important;animation:pulse 1.2s infinite}.composer-hint{text-align:center;color:#858585;font-size:10px;margin-top:9px}.record-status{font-size:11px;color:#ffb8b3;text-align:center;min-height:16px;margin-top:3px}
+.molecule-panel{background:#292929;border:1px solid #ffffff16;border-radius:18px;padding:18px;margin-top:12px;box-shadow:var(--shadow)}.molecule-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.molecule-head h3{margin:0;font-size:18px}.molecule-search{display:flex;gap:8px;margin:12px 0}.molecule-search input{flex:1;min-width:0;background:#202020;color:var(--text);border:1px solid #ffffff20;border-radius:12px;padding:12px 14px}.primary-btn{background:#e5e9f6;color:#242b40;border:0;border-radius:12px;padding:11px 15px;font-weight:700}.viewer{height:min(58vh,620px);min-height:360px;width:100%;border:1px solid #ffffff16;border-radius:14px;background:#171d25;overflow:hidden}.molecule-status{color:var(--muted);font-size:12px;min-height:18px;margin:8px 0}.molecule-help{color:#999;font-size:12px;line-height:1.6}.fullscreen:fullscreen{background:#171717;padding:18px;overflow:auto}.fullscreen:fullscreen .viewer{height:calc(100vh - 125px);max-height:none}.toast{position:fixed;top:70px;left:50%;transform:translateX(-50%);background:#383838;border:1px solid #ffffff22;color:#eee;padding:10px 14px;border-radius:12px;font-size:12px;z-index:30;box-shadow:var(--shadow)}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}@keyframes bop{to{transform:translateY(-5px);opacity:.45}}@keyframes pulse{50%{box-shadow:0 0 0 5px #ffaaa522}}
+body.light{color-scheme:light;--bg:#f7f7f8;--sidebar:#efeff0;--panel:#fff;--panel2:#f2f2f3;--line:#dedee2;--text:#252525;--muted:#777;--user:#e9e9eb;--shadow:0 12px 36px #0000000d}body.light .topbar{background:#f7f7f8e8;border-color:#0000000b}body.light .suggestion,body.light .lesson-card,body.light .molecule-panel{background:#fff;border-color:#00000012}body.light .visual,body.light .info{background:#f5f6f8;border-color:#00000012}body.light .info p,body.light .answer-summary{color:#4d4d4d}body.light .composer{background:#fff;border-color:#0000001c}body.light .composer textarea{color:#222}body.light .soft-btn{background:#eee;color:#333;border-color:#00000015}body.light .molecule-search input{background:#fff;color:#222;border-color:#00000020}body.light .viewer{background:#f0f2f5}
+@media(max-width:850px){.app{grid-template-columns:72px minmax(0,1fr)}.sidebar{padding:12px 8px;align-items:center}.brand-text,.side-label,.side-link span,.new-chat span,.creator-text{display:none}.new-chat{width:44px;height:44px;justify-content:center;padding:0}.side-link{width:46px;height:42px;justify-content:center;padding:0;font-size:17px}.creator{width:100%;justify-content:center;padding:12px 0}.creator .avatar{width:34px;height:34px}.composer-wrap{left:72px}.lesson-layout{grid-template-columns:1fr}.visual{min-height:250px}.info{min-height:0}}
+@media(max-width:560px){.app{grid-template-columns:54px minmax(0,1fr)}.sidebar{padding:10px 4px}.brand-mark{margin:0}.side-top{padding:0}.side-top .icon-btn{display:none}.new-chat{width:40px;height:40px}.side-link{width:40px}.composer-wrap{left:54px;padding:12px 10px 10px}.content{padding:24px 14px 150px}.topbar{padding:0 14px}.suggestions{grid-template-columns:1fr}.viewer{height:52vh;min-height:280px}.molecule-search{flex-direction:column}.message .bubble{max-width:94%}.lesson-card{padding:12px}}
+
+.markdown-answer p{margin:0 0 12px;line-height:1.65}
+.markdown-answer h2,.markdown-answer h3{margin:16px 0 8px;line-height:1.3}
+.markdown-answer ul{margin:8px 0 14px;padding-left:22px}
+.markdown-answer li{margin:5px 0}
+.md-code{white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;border-radius:10px;background:rgba(120,130,150,.13)}
+.source-link{display:inline-block;margin-top:8px;color:var(--accent,#65aef7);text-decoration:none;font-weight:600}
+.source-link:hover{text-decoration:underline}
+
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+ <div class="side-top"><div class="brand"><span class="brand-mark">✧</span><span class="brand-text">ChemSphere AI</span></div><button class="icon-btn" title="Collapse sidebar" aria-label="Collapse sidebar">☰</button></div>
+ <button class="new-chat" onclick="newChat()"><b>＋</b><span>New chat</span></button>
+ <div><div class="side-label">Workspace</div>
+  <button class="side-link active" id="chatNav" onclick="showChat()"><b>◌</b><span>Science tutor</span></button>
+  <button class="side-link" id="moleculeNav" onclick="openMoleculePanel()"><b>⚛</b><span>3D molecule lab</span></button>
+  <button class="side-link" onclick="toggleAutoSpeak()"><b>◖))</b><span id="voiceSettingLabel">Auto voice: On</span></button>
+ </div>
+ <div class="side-spacer"></div>
+ <div class="creator"><div class="avatar">D</div><div class="creator-text"><strong>Deepan Kunnal</strong><small>Class 11 · Student creator</small></div></div>
+</aside>
+<main class="main">
+ <header class="topbar"><div class="model-name">ChemSphere <span>▾</span></div><div class="top-actions"><span class="tiny-pill">Local AI · Qwen 1.7B</span><button class="icon-btn" onclick="toggleTheme()" title="Toggle light/dark theme" aria-label="Toggle theme">◐</button></div></header>
+ <div class="content" id="content">
+  <section class="welcome" id="welcome"><div class="welcome-inner"><div class="welcome-orb">⚛</div><h1>What would you like to explore?</h1><p>Your personal science learning space. Ask a question, listen to a guided explanation, or explore a molecule in 3D.</p>
+   <div class="suggestions"><button class="suggestion" onclick="sendPrompt('Explain the human respiratory system')">🫁 &nbsp; Explain the respiratory system</button><button class="suggestion" onclick="sendPrompt('Explain chemical bonding')">⚗️ &nbsp; Understand chemical bonding</button><button class="suggestion" onclick="sendPrompt('Explain Newton’s laws of motion')">🚀 &nbsp; Explore Newton’s laws</button><button class="suggestion" onclick="openMoleculePanel()">🧬 &nbsp; Open the 3D molecule lab</button></div>
+  </div></section>
+  <section class="messages" id="messages" aria-live="polite"></section>
+  <section class="molecule-panel fullscreen" id="moleculePanel" style="display:none">
+   <div class="molecule-head"><div><div class="side-label" style="padding:0 0 6px">INTERACTIVE 3D LAB</div><h3>Explore a molecule</h3></div><button class="soft-btn" onclick="toggleMoleculeFullscreen()">⛶ Full screen</button></div>
+   <p class="molecule-help">Enter a molecule name and press Enter. Rotate by dragging and zoom with your scroll wheel or touchpad.</p>
+   <div class="molecule-search"><input id="molName" value="water" placeholder="Try water, ethanol, glucose or caffeine" autocomplete="off"><button class="primary-btn" onclick="loadMolecule()">Explore ↗</button></div>
+   <div id="molStatus" class="molecule-status">Ready to load a 3D structure from PubChem.</div><div id="molViewer" class="viewer"></div>
+   <div class="molecule-help" style="margin-top:10px">3D structures are provided by PubChem. An internet connection is required.</div>
+  </section>
+ </div>
+ <div class="composer-wrap" id="composerWrap"><div class="composer"><button class="composer-icon" id="micBtn" onclick="toggleRecording()" title="Record a voice question" aria-label="Record a voice question">🎙</button><textarea id="question" rows="1" placeholder="Message ChemSphere… ask anything" aria-label="Your science question"></textarea><button class="composer-icon send-btn" id="sendBtn" onclick="submitQuestion()" title="Send message" aria-label="Send message">↑</button></div><div class="record-status" id="recordStatus"></div><div class="composer-hint">Enter to send · Shift + Enter for a new line · Voice answers are automatic</div></div>
+</main>
+</div>
+<script>
+let lesson=null,stepIndex=0,viewer=null,autoSpeak=true,recognition=null,isRecording=false,currentQuestion='',chatHistory=[];
+const $=id=>document.getElementById(id);
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showToast(message){const old=document.querySelector('.toast');if(old)old.remove();const t=document.createElement('div');t.className='toast';t.textContent=message;document.body.appendChild(t);setTimeout(()=>t.remove(),2600)}
+function toggleTheme(){document.body.classList.toggle('light')}
+function toggleAutoSpeak(){autoSpeak=!autoSpeak;$('voiceSettingLabel').textContent='Auto voice: '+(autoSpeak?'On':'Off');if(!autoSpeak)stopSpeech();showToast('Automatic voice '+(autoSpeak?'enabled':'paused'))}
+function stopSpeech(){if('speechSynthesis'in window)window.speechSynthesis.cancel()}
+function speak(text){if(!autoSpeak||!('speechSynthesis'in window)||!text)return;stopSpeech();const utterance=new SpeechSynthesisUtterance(text);utterance.lang='en-IN';utterance.rate=.96;utterance.pitch=1;window.speechSynthesis.speak(utterance)}
+function newChat(){stopSpeech();chatHistory=[];lesson=null;stepIndex=0;$('messages').innerHTML='';$('welcome').style.display='flex';$('moleculePanel').style.display='none';$('question').value='';$('question').focus();$('chatNav').classList.add('active');$('moleculeNav').classList.remove('active')}
+function showChat(){$('moleculePanel').style.display='none';$('messages').style.display='flex';$('welcome').style.display=$('messages').children.length?'none':'flex';$('chatNav').classList.add('active');$('moleculeNav').classList.remove('active');$('question').focus()}
+function openMoleculePanel(){stopSpeech();$('welcome').style.display='none';$('messages').style.display='none';$('moleculePanel').style.display='block';$('chatNav').classList.remove('active');$('moleculeNav').classList.add('active');$('molName').focus();if(viewer){setTimeout(()=>{viewer.resize();viewer.render()},100)}}
+function appendUserMessage(text){const row=document.createElement('div');row.className='message user';row.innerHTML='<div class="bubble">'+escapeHtml(text)+'</div>'; $('messages').appendChild(row);$('welcome').style.display='none';$('messages').style.display='flex';scrollToBottom()}
+function appendLoading(){const row=document.createElement('div');row.className='message';row.id='loadingMessage';row.innerHTML='<div class="assistant-mark">✧</div><div class="loading">Thinking<div class="dots"><i></i><i></i><i></i></div></div>';$('messages').appendChild(row);scrollToBottom()}
+function scrollToBottom(){requestAnimationFrame(()=>window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'}))}
+function cleanForSpeech(text){
+ return String(text||'')
+  .replace(/```[\s\S]*?```/g,' ')
+  .replace(/`([^`]*)`/g,'$1')
+  .replace(/!\[([^\]]*)\]\([^)]+\)/g,'$1')
+  .replace(/\[([^\]]+)\]\([^)]+\)/g,'$1')
+  .replace(/^\s{0,3}#{1,6}\s*/gm,'')
+  .replace(/\*\*(.*?)\*\*/g,'$1')
+  .replace(/__(.*?)__/g,'$1')
+  .replace(/(^|[\s])[*_~]+/g,'$1')
+  .replace(/[*_~]+(?=[\s.,!?;:]|$)/g,'')
+  .replace(/^\s*[-+]\s+/gm,'')
+  .replace(/^\s*\d+[.)]\s+/gm,'')
+  .replace(/^\s*>\s?/gm,'')
+  .replace(/\s+/g,' ')
+  .trim();
+}
+function renderMarkdown(text){
+ let safe=escapeHtml(String(text||''));
+ safe=safe.replace(/```([\s\S]*?)```/g,'<pre class="md-code"><code>$1</code></pre>');
+ safe=safe.replace(/^### (.+)$/gm,'<h3>$1</h3>');
+ safe=safe.replace(/^## (.+)$/gm,'<h2>$1</h2>');
+ safe=safe.replace(/^# (.+)$/gm,'<h2>$1</h2>');
+ safe=safe.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');
+ safe=safe.replace(/__(.+?)__/g,'<strong>$1</strong>');
+ safe=safe.replace(/\*(.+?)\*/g,'<em>$1</em>');
+ safe=safe.replace(/_(.+?)_/g,'<em>$1</em>');
+ safe=safe.replace(/^\s*[-*+]\s+(.+)$/gm,'<li>$1</li>');
+ safe=safe.replace(/(<li>[\s\S]*?<\/li>)/g,'<ul>$1</ul>');
+ safe=safe.replace(/<\/ul>\s*<ul>/g,'');
+ safe=safe.split(/\n{2,}/).map(part=>{
+  if(/^<(h2|h3|ul|pre)/.test(part.trim()))return part;
+  return '<p>'+part.replace(/\n/g,'<br>')+'</p>';
+ }).join('');
+ return safe;
+}
+function renderChatReply(answer){
+ const loading=$('loadingMessage');if(loading)loading.remove();
+ const row=document.createElement('div');row.className='message';
+ const mark=document.createElement('div');mark.className='assistant-mark';mark.textContent='✧';
+ const wrap=document.createElement('div');wrap.className='answer';
+ const bubble=document.createElement('div');bubble.className='bubble markdown-answer';bubble.innerHTML=renderMarkdown(answer);
+ const tools=document.createElement('div');tools.className='answer-tools';
+ const listen=document.createElement('button');listen.className='tool-btn';listen.textContent='◖)) Listen';listen.onclick=()=>speak(cleanForSpeech(answer));
+ const copy=document.createElement('button');copy.className='tool-btn';copy.textContent='Copy';copy.onclick=async()=>{try{await navigator.clipboard.writeText(cleanForSpeech(answer));copy.textContent='Copied!';}catch(e){copy.textContent='Copy unavailable';}};
+ tools.append(listen,copy);wrap.append(bubble,tools);row.append(mark,wrap);$('messages').appendChild(row);scrollToBottom();
+ if(autoSpeak)speak(cleanForSpeech(answer));
+}
+function renderSearchReply(data){
+ const loading=$('loadingMessage');if(loading)loading.remove();
+ const row=document.createElement('div');row.className='message';
+ const mark=document.createElement('div');mark.className='assistant-mark';mark.textContent='✧';
+ const wrap=document.createElement('div');wrap.className='answer';
+ const intro=document.createElement('p');intro.className='answer-summary';intro.textContent='Web results for: '+(data.query||'your question');
+ wrap.appendChild(intro);
+ const sources=Array.isArray(data.sources)?data.sources:[];
+ let speechParts=[];
+ sources.forEach((source,index)=>{
+  const card=document.createElement('section');card.className='lesson-card';card.style.padding='14px';card.style.marginTop='10px';
+  const heading=document.createElement('h3');heading.textContent=(index+1)+'. '+(source.title||'Web source');
+  const excerpt=document.createElement('p');excerpt.textContent=source.snippet||'Open the source to read more.';
+  const link=document.createElement('a');link.href=source.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Open source ↗';link.className='source-link';
+  card.append(heading,excerpt,link);wrap.appendChild(card);
+  speechParts.push((source.title||'')+'. '+(source.snippet||''));
+ });
+ const note=document.createElement('p');note.className='answer-summary';note.textContent='These are excerpts retrieved from the linked webpages, not a newly generated explanation. Check the source page for full context.';wrap.appendChild(note);
+ const tools=document.createElement('div');tools.className='answer-tools';
+ const listen=document.createElement('button');listen.className='tool-btn';listen.textContent='◖)) Listen';listen.onclick=()=>speak(cleanForSpeech(speechParts.join('. ')));
+ const copy=document.createElement('button');copy.className='tool-btn';copy.textContent='Copy excerpts';copy.onclick=async()=>{const txt=sources.map(s=>(s.title||'')+'\n'+(s.snippet||'')+'\n'+(s.url||'')).join('\n\n');try{await navigator.clipboard.writeText(txt);copy.textContent='Copied!';}catch(e){copy.textContent='Copy unavailable';}};
+ tools.append(listen,copy);wrap.appendChild(tools);
+ row.append(mark,wrap);$('messages').appendChild(row);scrollToBottom();
+ if(autoSpeak&&speechParts.length)speak(cleanForSpeech(speechParts.slice(0,2).join('. ')));
+}
+async function submitQuestion(){
+ const q=$('question').value.trim();if(!q)return;
+ $('question').value='';$('question').style.height='auto';$('moleculePanel').style.display='none';
+ $('messages').style.display='flex';$('chatNav')?.classList.add('active');$('moleculeNav')?.classList.remove('active');
+ currentQuestion=q;appendUserMessage(q);appendLoading();$('sendBtn').disabled=true;
+ const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),100000);
+ try{
+  const r=await fetch('/api/teach',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q,history:chatHistory}),signal:controller.signal});
+  const data=await r.json();if(!r.ok)throw new Error(data.error||'Could not prepare a response');
+  if(data.type==='search'){
+   const summary=(data.sources||[]).map(s=>(s.title||'')+' '+(s.snippet||'')).join('\n');
+   chatHistory.push({role:'user',content:q},{role:'assistant',content:summary.slice(0,3500)});
+   renderSearchReply(data);
+  }else{
+   const answer=data.answer||'I could not generate an answer.';
+   chatHistory.push({role:'user',content:q},{role:'assistant',content:answer});
+   renderChatReply(answer);
+  }
+  chatHistory=chatHistory.slice(-12);
+ }catch(e){
+  const load=$('loadingMessage');if(load)load.remove();
+  appendError(e.name==='AbortError'?'The request took too long. Check your internet connection and try again.':e.message);
+ }finally{clearTimeout(timer);$('sendBtn').disabled=false;}
+}
+function appendError(message){const row=document.createElement('div');row.className='message';row.innerHTML='<div class="assistant-mark">✧</div><div class="answer"><div class="bubble">'+escapeHtml(message)+'</div><div class="answer-tools"><button class="tool-btn" onclick="submitAgain()">↻ Try again</button></div></div>';$('messages').appendChild(row);scrollToBottom()}
+function submitAgain(){$('question').value=currentQuestion;submitQuestion()}
+function sendPrompt(q){$('question').value=q;submitQuestion()}
+function respiratorySvg(active){const shapes=[
+ '<path id="nose" class="part" d="M178 45 Q205 30 220 55 L212 82 Q199 91 185 78Z"/>',
+ '<path id="pharynx" class="part" d="M205 87 Q232 92 235 122 L215 145 L194 121Z"/>',
+ '<path id="larynx" class="part" d="M195 142 L231 142 L229 170 L197 170Z"/>',
+ '<path id="trachea" class="part" d="M202 171 L226 171 L226 274 L202 274Z"/>',
+ '<path id="bronchi" class="part" d="M202 270 L214 286 L166 324 L155 312Z M226 270 L214 286 L265 324 L276 312Z"/>',
+ '<path id="bronchioles" class="part" d="M160 310 Q128 335 135 375 M165 318 Q170 350 155 390 M270 310 Q302 335 295 375 M265 318 Q260 350 275 390" fill="none" stroke="#7eb5d6" stroke-width="5"/>',
+ '<g id="alveoli" class="part"><circle cx="134" cy="382" r="15"/><circle cx="154" cy="395" r="13"/><circle cx="294" cy="382" r="15"/><circle cx="274" cy="395" r="13"/></g>'
+ ];return `<svg viewBox="0 0 440 470" role="img" aria-label="Simplified respiratory system diagram"><text x="220" y="22" fill="#ccefff" text-anchor="middle" font-size="14">AIR PATHWAY THROUGH THE LUNGS</text><path d="M214 80 Q250 125 214 150 L214 270 M214 280 Q160 310 150 370 M214 280 Q270 310 280 370" class="air"/><path d="M214 155 Q150 170 112 225 Q85 285 128 360 Q160 420 210 420 Q260 420 300 360 Q343 285 315 225 Q280 170 220 155" fill="#122d45" stroke="#4e7899" stroke-width="3"/>${shapes.join('')}<text x="245" y="64" fill="#b6cde0" font-size="11">Nasal cavity</text><path d="M222 65 L240 65" stroke="#b6cde0"/><text x="253" y="115" fill="#b6cde0" font-size="11">Pharynx</text><path d="M230 118 L248 118" stroke="#b6cde0"/><text x="250" y="157" fill="#b6cde0" font-size="11">Larynx</text><path d="M230 155 L245 155" stroke="#b6cde0"/><text x="238" y="210" fill="#b6cde0" font-size="11">Trachea</text><text x="300" y="300" fill="#b6cde0" font-size="11">Bronchi</text><text x="305" y="345" fill="#b6cde0" font-size="11">Bronchioles</text><text x="315" y="405" fill="#b6cde0" font-size="11">Alveoli</text><text x="220" y="450" fill="#7fa3bf" text-anchor="middle" font-size="11">Simplified teaching illustration · not to scale</text></svg>`}
+function renderLesson(data){const loading=$('loadingMessage');if(loading)loading.remove();const row=document.createElement('div');row.className='message';const summary=data.summary||'Follow each step to understand the topic.';row.innerHTML=`<div class="assistant-mark">✧</div><div class="answer"><h2 class="answer-title">${escapeHtml(data.title||'Science lesson')}</h2><p class="answer-summary">${escapeHtml(summary)}</p><div class="lesson-card" id="lessonCard"></div><div class="answer-tools"><button class="tool-btn" onclick="speakCurrentStep()">◖)) Replay voice</button><button class="tool-btn" onclick="stopSpeech()">■ Stop voice</button></div></div>`;$('messages').appendChild(row);renderStep();speak((data.title||'Science lesson')+'. '+summary+'. '+(data.steps[0]?.title||'')+'. '+(data.steps[0]?.text||''));scrollToBottom()}
+function renderStep(){if(!lesson)return;const s=lesson.steps[stepIndex],total=lesson.steps.length;const visual=lesson.visual==='respiratory'?respiratorySvg(s.id):`<div style="text-align:center;color:#b8d2e8;padding:30px"><div style="font-size:58px">🔬</div><h3>${escapeHtml(lesson.title||'Science lesson')}</h3><p>Read and listen to the explanation on the right.</p><div style="font-size:12px;color:#82a8c8">VISUAL LESSON</div></div>`;$('lessonCard').innerHTML=`<div class="lesson-layout"><div class="visual">${visual}</div><div class="info"><div class="stepcount">STEP ${stepIndex+1} OF ${total}</div><div class="progress"><span style="width:${(stepIndex+1)/total*100}%"></span></div><h3>${escapeHtml(s.title||s.part||'Explanation')}</h3><p>${escapeHtml(s.text||'')}</p><div class="stepnav"><button class="soft-btn" onclick="moveStep(-1)" ${stepIndex===0?'disabled':''}>← Previous</button><button class="soft-btn" onclick="moveStep(1)" ${stepIndex===total-1?'disabled':''}>Next →</button></div></div></div>`;}
+function moveStep(n){stopSpeech();const next=Math.max(0,Math.min(lesson.steps.length-1,stepIndex+n));if(next===stepIndex)return;stepIndex=next;renderStep();speakCurrentStep();scrollToBottom()}
+function speakCurrentStep(){if(!lesson)return;const s=lesson.steps[stepIndex];speak((s.title||'')+'. '+(s.text||''))}
+function toggleRecording(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(isRecording&&recognition){recognition.stop();return}if(!SR){showToast('Voice recording is not available in this browser. Try Chrome.');return}try{recognition=new SR();recognition.lang='en-IN';recognition.interimResults=true;recognition.continuous=false;let finalText='';recognition.onstart=()=>{isRecording=true;$('micBtn').classList.add('recording');$('recordStatus').textContent='Listening… tap the microphone again to finish';};recognition.onresult=e=>{let interim='';for(let i=e.resultIndex;i<e.results.length;i++){const text=e.results[i][0].transcript;if(e.results[i].isFinal)finalText+=text;else interim+=text}$('recordStatus').textContent=(finalText+interim).trim()||'Listening…'};recognition.onerror=e=>{$('recordStatus').textContent=e.error==='not-allowed'?'Microphone permission was blocked. Allow it in Chrome site settings.':'Recording error: '+e.error};recognition.onend=()=>{isRecording=false;$('micBtn').classList.remove('recording');const spoken=finalText.trim();$('recordStatus').textContent=spoken?'Voice captured. Sending…':'';if(spoken){$('question').value=spoken;submitQuestion()}else if(!$('recordStatus').textContent.startsWith('Recording error'))$('recordStatus').textContent='';};recognition.start()}catch(e){showToast('Could not start microphone. Check browser permission.')}}
+function fitTextarea(){const t=$('question');t.style.height='auto';t.style.height=Math.min(t.scrollHeight,180)+'px'}
+$('question').addEventListener('input',fitTextarea);$('question').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();submitQuestion()}});
+$('molName').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();loadMolecule()}});
+async function loadMolecule(){const name=$('molName').value.trim();if(!name)return;if(!window.$3Dmol){$('molStatus').textContent='The 3D viewer library has not loaded. Check your internet connection and refresh.';return;}$('molStatus').textContent='Finding the 3D structure…';stopSpeech();try{const r=await fetch('/api/molecule?name='+encodeURIComponent(name));if(!r.ok){const e=await r.json();throw new Error(e.error||'Could not find this molecule')}const sdf=await r.text();const el=$('molViewer');el.innerHTML='';viewer=$3Dmol.createViewer(el,{backgroundColor:document.body.classList.contains('light')?'#f0f2f5':'#171d25'});viewer.addModel(sdf,'sdf');viewer.setStyle({},{stick:{radius:.16},sphere:{scale:.28}});viewer.zoomTo();viewer.zoom(1.2);viewer.resize();viewer.render();$('molStatus').textContent=name+' loaded. Drag to rotate; scroll to zoom.';speak(name+'. The three-dimensional molecular structure is now displayed. Drag the model to rotate it and use your scroll wheel to zoom.')}catch(e){$('molStatus').textContent=e.message;showToast(e.message)}}
+function toggleMoleculeFullscreen(){const el=$('moleculePanel');if(!document.fullscreenElement){el.requestFullscreen?.().then(()=>setTimeout(()=>{if(viewer){viewer.resize();viewer.render()}},150)).catch(()=>showToast('Full-screen mode is unavailable'))}else document.exitFullscreen?.()}
+document.addEventListener('fullscreenchange',()=>{if(viewer){setTimeout(()=>{viewer.resize();viewer.render()},150)}});
+</script>
+</body></html>
